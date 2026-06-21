@@ -23,8 +23,8 @@ function TripForm({ onResult }) {
     setError(null);
 
     try {
-      const res = await fetch(
-        "http://localhost:3000/mainpage/generate-itinerary",
+     const res = await fetch(
+  `${import.meta.env.VITE_API_URL}/mainpage/generate-itinerary`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
