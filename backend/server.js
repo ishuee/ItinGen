@@ -6,7 +6,9 @@ import routes from './routes/MainRoutes.js';  // ← .js extension required in E
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: "https://itingen.vercel.app"  // replace with your actual Vercel URL
+}));
 app.use(express.json());
 
 app.use('/mainpage', routes);
