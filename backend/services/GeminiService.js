@@ -73,6 +73,12 @@ const generateTripPlan = async ({
       throw quotaError;
     }
 
+    if (error.status === 503) {
+  const busyError = new Error("MODEL_BUSY");
+  busyError.status = 503;
+  throw busyError;
+}
+
     throw new Error("Failed to generate trip plan");
   }
 };
