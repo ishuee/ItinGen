@@ -20,7 +20,7 @@ const geminiConfig = {
 };
 
 const geminiModel = googleAI.getGenerativeModel({
-  model: "gemini-2.5-flash",  // or "gemini-2.5-flash-lite" for higher RPM
+  model: "gemini-2.5-flash",
   generationConfig: geminiConfig,
 });
 
@@ -55,7 +55,6 @@ const generateTripPlan = async ({
     } catch (err) {
       console.error("Invalid JSON from Gemini:", text);
 
-      // fallback instead of crashing
       return {
         success: false,
         raw: text,
@@ -65,16 +64,17 @@ const generateTripPlan = async ({
 
     return parsed;
 
-  }  catch (error) {
-  console.log("Gemini error:", error);
+  } catch (error) {
+    console.log("Gemini error:", error);
 
-  if (error.status === 429) {
-    const quotaError = new Error("DAILY_LIMIT_REACHED");
-    quotaError.status = 429;
-    throw quotaError;
+    if (error.status === 429) {
+      const quotaError = new Error("DAILY_LIMIT_REACHED");
+      quotaError.status = 429;
+      throw quotaError;
+    }
+
+    throw new Error("Failed to generate trip plan");
   }
-
-  throw new Error("Failed to generate trip plan");
-}
+};
 
 export { generateTripPlan };
