@@ -33,17 +33,21 @@ const generateItinerary = async (req,res)=>{
       itinerary,
     });
   }catch(err){
-    console.error(err);
+  console.error(err);
 
-    res.status(500).json({
-      success:false,
-      message:"failed to generate itinerary",
+  if (err.status === 429 || err.message === "DAILY_LIMIT_REACHED") {
+    return res.status(429).json({
+      success: false,
+      code: "DAILY_LIMIT_REACHED",
+      message: "This demo has hit its daily limit for AI-generated itineraries. Please try again tomorrow, or reach out directly if you'd like a live walkthrough.",
+    });
+  }
+
+  res.status(500).json({
+    success:false,
+    message:"Something went wrong generating your itinerary. Please try again.",
     });
   }
 };
-
-
-
-  
 
 export {generateItinerary};

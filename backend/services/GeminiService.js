@@ -65,10 +65,16 @@ const generateTripPlan = async ({
 
     return parsed;
 
-  } catch (error) {
-    console.log("Gemini error:", error);
-    throw new Error("Failed to generate trip plan");
+  }  catch (error) {
+  console.log("Gemini error:", error);
+
+  if (error.status === 429) {
+    const quotaError = new Error("DAILY_LIMIT_REACHED");
+    quotaError.status = 429;
+    throw quotaError;
   }
-};
+
+  throw new Error("Failed to generate trip plan");
+}
 
 export { generateTripPlan };
